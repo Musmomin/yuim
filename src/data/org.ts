@@ -56,6 +56,15 @@ export const ORGANS: { title: string; role: string; duties: string[] }[] = [
     ],
   },
   {
+    title: 'Buxgalteriya',
+    role: 'Bosh buxgalter va 2 yordamchi',
+    duties: [
+      "Ijrochi sheriklarning oylik hisobotlarini sverka qiladi",
+      "Investorlarga foyda ulushi to'lovlarini hisoblaydi va o'tkazadi",
+      "Har bir hujjatni bosh buxgalter tasdiqlaydi (to'rt ko'z tamoyili)",
+    ],
+  },
+  {
     title: 'AI yordamchi',
     role: 'Tahlil va ogohlantirish',
     duties: [
@@ -72,7 +81,7 @@ export const PROCESS: { step: string; who: string; text: string }[] = [
   { step: 'Yuridik ekspertiza', who: 'Yuridik xizmat', text: "Oddiy shirkat shartnomasi va ilova hujjatlar tayyorlanadi." },
   { step: 'Imzolash', who: 'Menejer, investor, biznes', text: "Shartnoma imzolanadi, investor hissasi biznesga o'tkaziladi." },
   { step: 'Monitoring', who: 'Menejer, AI, Ichki audit', text: "Biznes oylik hisobot beradi; rejadan og'ish bo'lsa ogohlantirish chiqadi." },
-  { step: 'Foyda taqsimoti', who: "Investitsiya qo'mitasi", text: "Haqiqiy natija kelishilgan nisbatda investor va biznes o'rtasida bo'linadi." },
+  { step: 'Foyda taqsimoti', who: "Investitsiya qo'mitasi, Buxgalteriya", text: "Haqiqiy natija kelishilgan nisbatda bo'linadi; buxgalteriya hisobotni sverka qilib, investor ulushini o'tkazadi." },
 ];
 
 export const ROADMAP: { phase: string; title: string; text: string; now?: boolean }[] = [

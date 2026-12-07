@@ -3,6 +3,8 @@ import { analyze } from './ai/analyze';
 import { ROLES, seedApplications, seedAudit } from './data/mock';
 import type { Application, ApplicationInput, AuditEntry, ReviewKey, ReviewStatus, Role } from './data/types';
 import { REVIEW_BODY, REVIEW_LABEL } from './lib/labels';
+import { ACC_ACTION_TEXT, ACC_PREFIX, ACC_TYPE_LABEL, accActions, seedAcc, type AccRecord, type AccStatus, type AccType } from './lib/accounting';
+import { monthLabel } from './lib/format';
 
 // Test rejimi: holat brauzerda saqlanadi. Backend ulanganda shu qatlam API'ga almashtiriladi.
 const KEY = 'yuim-test-v3';
@@ -13,10 +15,13 @@ interface State {
   audit: AuditEntry[];
   /** O'qilgan bildirishnomalar */
   read: string[];
+  /** Buxgalteriya hujjatlarining holati (kalit: tur:arizaId:oy) */
+  acc: Record<string, AccRecord>;
 }
 
 function fresh(): State {
-  return { role: null, apps: seedApplications(), audit: seedAudit(), read: [] };
+  const apps = seedApplications();
+  return { role: null, apps, audit: seedAudit(), read: [], acc: seedAcc(apps) };
 }
 
 function load(): State {
@@ -24,7 +29,8 @@ function load(): State {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const s = JSON.parse(raw) as Partial<State>;
-      return { ...fresh(), ...s, read: s.read ?? [] };
+      const base = fresh();
+      return { ...base, ...s, read: s.read ?? [], acc: s.acc ?? base.acc };
     }
   } catch {
     /* saqlash imkoni yo'q — test ma'lumoti bilan davom etamiz */
@@ -43,6 +49,8 @@ interface Ctx extends State {
   addApplication: (input: ApplicationInput) => string;
   reset: () => void;
   markRead: (ids: string[]) => void;
+  /** Buxgalteriya hujjati holatini o'zgartirish (faqat vakolatli rol uchun ishlaydi) */
+  accSet: (type: AccType, appId: string, month: string, to: AccStatus, comment?: string) => void;
 }
 
 const StoreCtx = createContext<Ctx | null>(null);
@@ -139,6 +147,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     reset: () => setState({ ...fresh(), role: state.role }),
 
     markRead: (ids) => setState((s) => ({ ...s, read: [...new Set([...s.read, ...ids])] })),
+
+    accSet: (type, appId, month, to, comment) =>
+      setState((s) => {
+        const key = `${type}:${appId}:${month}`;
+        const cur = s.acc[key]?.status ?? 'yangi';
+        const action = accActions(s.role, type, cur).find((x) => x.to === to);
+        // Vakolatdan tashqari yoki izohsiz (izoh majburiy bo'lsa) amal bajarilmaydi
+        if (!action || (action.needComment && !comment?.trim())) return s;
+        const rec: AccRecord = { status: to, by: user, at: now(), comment: comment?.trim() || undefined };
+        const note = comment?.trim() ? `: «${comment.trim()}»` : '';
+        const text = `${ACC_PREFIX}${ACC_TYPE_LABEL[type]} (${monthLabel(month)}) — ${ACC_ACTION_TEXT[to]}${note}`;
+        return { ...s, acc: { ...s.acc, [key]: rec }, audit: [entry(text, appId), ...s.audit] };
+      }),
   };
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;

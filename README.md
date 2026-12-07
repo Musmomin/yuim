@@ -17,7 +17,9 @@ Yangi ariza → Qo'mitalar ko'rigi (Komplayens + Investitsiya, parallel) → Yur
 
 ## Rollar
 
-Administrator · Loyiha menejeri · Komplayens qo'mitasi · Investitsiya qo'mitasi · Yuridik xizmat · Ichki audit · Investor · Ijrochi sherik (biznes)
+Administrator · Loyiha menejeri · Komplayens qo'mitasi · Investitsiya qo'mitasi · Yuridik xizmat · Ichki audit · Bosh buxgalter · Buxgalter (hisob-kitoblar) · Buxgalter (hisobotlar sverkasi) · Investor · Ijrochi sherik (biznes)
+
+
 
 ## Tuzilma
 

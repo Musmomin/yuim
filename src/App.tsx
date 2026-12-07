@@ -6,6 +6,7 @@ import About from './pages/About';
 import Agreements from './pages/Agreements';
 import ApplicationDetail from './pages/ApplicationDetail';
 import Applications from './pages/Applications';
+import Accounting from './pages/Accounting';
 import Audit from './pages/Audit';
 import Calendar from './pages/Calendar';
 import Inbox from './pages/Inbox';
@@ -36,6 +37,7 @@ function Shell() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/vazifalar" element={<Guard path="/vazifalar" el={<Tasks />} />} />
         <Route path="/hujjatlar" element={<Guard path="/hujjatlar" el={<Inbox />} />} />
+        <Route path="/buxgalteriya" element={<Guard path="/buxgalteriya" el={<Accounting />} />} />
         <Route path="/kalendar" element={<Guard path="/kalendar" el={<Calendar />} />} />
         <Route path="/statistika" element={<Guard path="/statistika" el={<Stats />} />} />
         <Route path="/arizalar" element={<Guard path="/arizalar" el={<Applications />} />} />

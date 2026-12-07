@@ -77,4 +77,7 @@ export const ROLE_TONE: Record<Role, Tone> = {
   audit: 'red',
   investor: 'green',
   biznes: 'blue',
+  bosh_buxgalter: 'violet',
+  buxgalter_hisob: 'amber',
+  buxgalter_hisobot: 'blue',
 };

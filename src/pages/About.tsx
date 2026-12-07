@@ -1,11 +1,11 @@
-import { ArrowDown, ArrowRight, Bot, Building2, CheckCircle2, FlaskConical, HeartPulse, Landmark, Scale, ShieldCheck, Sprout, Users, Wallet } from 'lucide-react';
+import { ArrowDown, ArrowRight, Bot, Building2, Calculator, CheckCircle2, FlaskConical, HeartPulse, Landmark, Scale, ShieldCheck, Sprout, Users, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { ROLES } from '../data/mock';
 import { BRAND, ORGANS, PROCESS, ROADMAP } from '../data/org';
 import { Logo } from '../components/Logo';
 import { useStore } from '../store';
 
-const ORGAN_ICONS: LucideIcon[] = [ShieldCheck, Scale, Landmark, Building2, Users, Bot];
+const ORGAN_ICONS: LucideIcon[] = [ShieldCheck, Scale, Landmark, Building2, Users, Calculator, Bot];
 
 /** Loyiha ta'rifi. `landing` rejimida kirish sahifasi sifatida rollarni ham ko'rsatadi. */
 export default function About({ landing = false }: { landing?: boolean }) {

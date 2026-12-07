@@ -7,6 +7,7 @@ import type { Application, ReviewKey } from '../data/types';
 import { date, dateTime, money, shortMoney } from '../lib/format';
 import { ACTIVITY_LABEL, REVIEW_BODY, REVIEW_LABEL, REVIEW_TONE, RISK_LABEL, RISK_TONE, STAGE_LABEL, STAGE_TONE } from '../lib/labels';
 import { useStore } from '../store';
+import { isAccountant } from '../lib/accounting';
 import { DAY, PROMISE_DAYS, remaining, reviewDeadline, reviewStart, sentAt, timing } from '../lib/workflow';
 
 const DOCS = [
@@ -31,6 +32,9 @@ export default function ApplicationDetail() {
         </Link>
       </Card>
     );
+  }
+  if (isAccountant(role)) {
+    return <Card className="p-10 text-center text-slate-600">Arizalar bilan ishlash buxgalteriya vakolatiga kirmaydi. Shartnoma bo'yicha ma'lumotlar «Buxgalteriya» bo'limida.</Card>;
   }
   if (role === 'biznes' && a.company !== user) {
     return <Card className="p-10 text-center text-slate-600">Bu arizani ko'rish huquqingiz yo'q.</Card>;

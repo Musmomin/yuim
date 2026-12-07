@@ -3,11 +3,14 @@ import { Badge, Card, Empty, PageHeader } from '../components/ui';
 import { date, shortMoney } from '../lib/format';
 import { STAGE_LABEL, STAGE_TONE } from '../lib/labels';
 import { useStore } from '../store';
+import { canOpen } from '../components/nav';
 
 export default function Agreements() {
   const { apps, role, user } = useStore();
   const navigate = useNavigate();
   const list = apps.filter((a) => a.agreementNo && (role !== 'investor' || a.investor === user));
+  // Ariza kartasini faqat arizalar bo'limiga kira oladigan xodimlar ochadi
+  const clickable = canOpen(role, '/arizalar');
 
   return (
     <>
@@ -36,8 +39,8 @@ export default function Agreements() {
                   return (
                     <tr
                       key={a.id}
-                      onClick={() => role !== 'investor' && navigate(`/arizalar/${a.id}`)}
-                      className={`border-b border-slate-50 ${role !== 'investor' ? 'cursor-pointer hover:bg-slate-50' : ''}`}
+                      onClick={() => clickable && navigate(`/arizalar/${a.id}`)}
+                      className={`border-b border-slate-50 ${clickable ? 'cursor-pointer hover:bg-slate-50' : ''}`}
                     >
                       <td className="px-5 py-3 font-medium text-slate-900">{a.agreementNo}</td>
                       <td className="px-3 py-3">{a.company}</td>

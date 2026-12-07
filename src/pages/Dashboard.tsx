@@ -8,6 +8,8 @@ import { ROLE_TONE, STAGE_FLOW, STAGE_LABEL, STAGE_TONE } from '../lib/labels';
 import { ROLES } from '../data/mock';
 import { profitOf, tasksFor, useStore } from '../store';
 import { BOXES, inboxFor } from '../lib/workflow';
+import { isAccountant } from '../lib/accounting';
+import { AccountantHome } from './Accounting';
 
 export function alertsOf(apps: Application[]) {
   return apps
@@ -27,6 +29,7 @@ export default function Dashboard() {
   const { role } = useStore();
   if (role === 'biznes') return <BusinessHome />;
   if (role === 'investor') return <InvestorHome />;
+  if (isAccountant(role)) return <AccountantHome />;
   return <StaffHome />;
 }
 

@@ -6,7 +6,10 @@ export type Role =
   | 'yuridik'
   | 'audit'
   | 'investor'
-  | 'biznes';
+  | 'biznes'
+  | 'bosh_buxgalter'
+  | 'buxgalter_hisob'
+  | 'buxgalter_hisobot';
 
 export type Stage =
   | 'yangi'

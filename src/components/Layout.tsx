@@ -5,6 +5,7 @@ import { ROLES } from '../data/mock';
 import type { Role } from '../data/types';
 import { tasksFor, useStore } from '../store';
 import { inboxFor } from '../lib/workflow';
+import { accRows, accTasksFor } from '../lib/accounting';
 import { NAV } from './nav';
 import Notifications from './Notifications';
 import { Logo } from './Logo';
@@ -14,7 +15,7 @@ import { BRAND } from '../data/org';
 export const TEST_MODE = import.meta.env.VITE_TEST_MODE !== 'false';
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const { role, user, apps, login, logout, reset } = useStore();
+  const { role, user, apps, acc, login, logout, reset } = useStore();
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   const navigate = useNavigate();
@@ -22,6 +23,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   const items = NAV.filter((n) => role && n.roles.includes(role));
   const taskCount = tasksFor(role, apps).length;
+  const accCount = accTasksFor(role, accRows(apps, acc)).length;
   const roleInfo = ROLES.find((r) => r.id === role);
   const inbox = role ? inboxFor(role, apps) : null;
   const inboxCount = inbox ? inbox.korib.length + inbox.imzo.length : 0;
@@ -55,6 +57,9 @@ export default function Layout({ children }: { children: ReactNode }) {
               )}
               {to === '/vazifalar' && taskCount > 0 && (
                 <span className="rounded-full bg-amber-400 px-2 text-xs font-semibold text-slate-900">{taskCount}</span>
+              )}
+              {to === '/buxgalteriya' && accCount > 0 && (
+                <span className="rounded-full bg-amber-400 px-2 text-xs font-semibold text-slate-900">{accCount}</span>
               )}
             </NavLink>
           ))}
