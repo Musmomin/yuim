@@ -346,8 +346,7 @@ export function calendarEvents(role: Role, user: string, apps: Application[], ye
         });
       }
     }
-    // Hisob-kitoblar buxgalteri oylik hisobotlar bilan ishlamaydi — bu uning vakolatiga kirmaydi
-    if (a.stage === 'moliyalashtirildi' && role !== 'buxgalter_hisob') {
+    if (a.stage === 'moliyalashtirildi') {
       const rep = new Date(year, month, 10, 18).toISOString();
       if (a.fundedAt && ms(a.fundedAt) < ms(rep)) {
         out.push({
@@ -422,11 +421,9 @@ export function notificationsFor(role: Role, user: string, apps: Application[], 
 
   const staff = !['investor', 'biznes'].includes(role);
   const accountant = isAccountant(role);
-  // Monitoring ogohlantirishi — faqat monitoringni ko'radigan buxgalterlarga (hisob-kitoblar buxgalteriga emas)
-  const seesMonitoring = staff && role !== 'buxgalter_hisob';
   for (const a of apps) {
     if (a.stage !== 'moliyalashtirildi' || !a.reports.length) continue;
-    if (!seesMonitoring && !(role === 'investor' && a.investor === user)) continue;
+    if (!staff && !(role === 'investor' && a.investor === user)) continue;
     const last = a.reports[a.reports.length - 1];
     if (profitOf(last) >= last.plan * 0.7) continue;
     out.push({
@@ -440,7 +437,7 @@ export function notificationsFor(role: Role, user: string, apps: Application[], 
     const a = apps.find((x) => x.id === e.target);
     if (!a) return false;
     const accEntry = e.action.startsWith(ACC_PREFIX);
-    // Buxgalter faqat o'z turidagi buxgalteriya hujjatlari bo'yicha harakatlarni ko'radi
+    // Buxgalter faqat buxgalteriya harakatlarini ko'radi (turlar — vakolatiga ko'ra)
     if (accountant) return accEntry && accTypesFor(role).some((t) => e.action.startsWith(ACC_PREFIX + ACC_TYPE_LABEL[t]));
     // Ichki buxgalteriya jarayoni biznes va investorga ko'rsatilmaydi
     if (role === 'biznes') return !accEntry && a.company === user;

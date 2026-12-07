@@ -24,12 +24,8 @@ const STAFF: Role[] = ['admin', 'menejer', 'komplayens', 'investitsiya', 'yuridi
 
 // Buxgalterlar — faqat vakolati doirasidagi bo'limlar:
 //   bosh buxgalter — barcha moliyaviy bo'limlar (shartnomalar, monitoring, taqsimot, investorlar);
-//   hisob-kitoblar buxgalteri — shartnomalar, foyda taqsimoti, investorlar;
-//   hisobotlar sverkasi buxgalteri — shartnomalar, monitoring.
-const BOSH = 'bosh_buxgalter' as const;
-const HISOB = 'buxgalter_hisob' as const;
-const HISOBOT = 'buxgalter_hisobot' as const;
-const ACC: Role[] = [BOSH, HISOB, HISOBOT];
+//   yordamchi buxgalterlar (ikkalasining vakolati bir xil) — xuddi shu bo'limlar, faqat tasdiqlash huquqisiz.
+const ACC: Role[] = ['bosh_buxgalter', 'yordamchi_buxgalter_1', 'yordamchi_buxgalter_2'];
 
 export const NAV: { to: string; label: string; icon: LucideIcon; roles: Role[] }[] = [
   { to: '/', label: 'Bosh sahifa', icon: LayoutDashboard, roles: [...STAFF, ...ACC, 'investor', 'biznes'] },
@@ -39,11 +35,11 @@ export const NAV: { to: string; label: string; icon: LucideIcon; roles: Role[] }
   { to: '/arizalar', label: 'Arizalar', icon: FileText, roles: STAFF },
   { to: '/arizalar/yangi', label: 'Yangi ariza', icon: FilePlus2, roles: ['admin', 'menejer', 'biznes'] },
   { to: '/shartnomalar', label: 'Shartnomalar', icon: FileSignature, roles: [...STAFF, ...ACC, 'investor'] },
-  { to: '/monitoring', label: 'Monitoring', icon: LineChart, roles: [...STAFF, BOSH, HISOBOT, 'investor'] },
-  { to: '/taqsimot', label: 'Foyda taqsimoti', icon: PieChart, roles: [...STAFF, BOSH, HISOB, 'investor'] },
+  { to: '/monitoring', label: 'Monitoring', icon: LineChart, roles: [...STAFF, ...ACC, 'investor'] },
+  { to: '/taqsimot', label: 'Foyda taqsimoti', icon: PieChart, roles: [...STAFF, ...ACC, 'investor'] },
   { to: '/kalendar', label: 'Kalendar', icon: CalendarDays, roles: [...STAFF, ...ACC, 'investor', 'biznes'] },
   { to: '/statistika', label: 'Ijro statistikasi', icon: BarChart3, roles: STAFF },
-  { to: '/investorlar', label: 'Investorlar', icon: Users, roles: ['admin', 'menejer', 'investitsiya', 'audit', BOSH, HISOB] },
+  { to: '/investorlar', label: 'Investorlar', icon: Users, roles: ['admin', 'menejer', 'investitsiya', 'audit', ...ACC] },
   { to: '/siyosat', label: 'Investitsiya siyosati', icon: BookOpen, roles: [...STAFF, ...ACC, 'investor', 'biznes'] },
   { to: '/loyiha', label: 'Loyiha haqida', icon: Info, roles: [...STAFF, ...ACC, 'investor', 'biznes'] },
   { to: '/audit', label: 'Audit jurnali', icon: ScrollText, roles: ['admin', 'audit'] },

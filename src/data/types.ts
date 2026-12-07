@@ -8,8 +8,8 @@ export type Role =
   | 'investor'
   | 'biznes'
   | 'bosh_buxgalter'
-  | 'buxgalter_hisob'
-  | 'buxgalter_hisobot';
+  | 'yordamchi_buxgalter_1'
+  | 'yordamchi_buxgalter_2';
 
 export type Stage =
   | 'yangi'

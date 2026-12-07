@@ -10,8 +10,8 @@ export const ROLES: { id: Role; label: string; desc: string; user: string }[] = 
   { id: 'yuridik', label: 'Yuridik xizmat', desc: 'Shartnoma va hujjatlarning huquqiy ekspertizasi', user: 'N. Aliyeva' },
   { id: 'audit', label: 'Ichki audit', desc: 'Jarayon va qarorlarni mustaqil taftish qiladi', user: 'O. Hamidov' },
   { id: 'bosh_buxgalter', label: 'Bosh buxgalter', desc: "Buxgalteriya hujjatlarini tasdiqlaydi, barcha hisob-kitoblarni nazorat qiladi", user: 'G. Abdullayeva' },
-  { id: 'buxgalter_hisob', label: 'Buxgalter (hisob-kitoblar)', desc: "Investorlar bilan hisob-kitob: foyda ulushi to'lovlari va o'tkazmalar", user: 'M. Ergasheva' },
-  { id: 'buxgalter_hisobot', label: 'Buxgalter (hisobotlar sverkasi)', desc: "Ijrochi sheriklarning oylik hisobotlarini tekshiradi va solishtiradi", user: 'J. Nazarov' },
+  { id: 'yordamchi_buxgalter_1', label: 'Yordamchi buxgalter 1', desc: "Oylik hisobotlar sverkasi va investorlarga foyda ulushi to'lovlari", user: 'M. Ergasheva' },
+  { id: 'yordamchi_buxgalter_2', label: 'Yordamchi buxgalter 2', desc: "Oylik hisobotlar sverkasi va investorlarga foyda ulushi to'lovlari", user: 'J. Nazarov' },
   { id: 'investor', label: 'Investor', desc: 'Portfel, shartnomalar va daromadni kuzatadi', user: 'Orient Kapital MChJ' },
   { id: 'biznes', label: 'Ijrochi sherik (biznes)', desc: 'Investitsiya uchun ariza beradi, hisobot topshiradi', user: "Navro'z Tekstil MChJ" },
 ];

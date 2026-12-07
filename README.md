@@ -17,7 +17,16 @@ Yangi ariza → Qo'mitalar ko'rigi (Komplayens + Investitsiya, parallel) → Yur
 
 ## Rollar
 
-Administrator · Loyiha menejeri · Komplayens qo'mitasi · Investitsiya qo'mitasi · Yuridik xizmat · Ichki audit · Bosh buxgalter · Buxgalter (hisob-kitoblar) · Buxgalter (hisobotlar sverkasi) · Investor · Ijrochi sherik (biznes)
+Administrator · Loyiha menejeri · Komplayens qo'mitasi · Investitsiya qo'mitasi · Yuridik xizmat · Ichki audit · Bosh buxgalter · Yordamchi buxgalter 1 · Yordamchi buxgalter 2 · Investor · Ijrochi sherik (biznes)
+
+### Buxgalteriya vakolatlari
+
+| Akkaunt | Ko'radi | Bajaradi |
+|---|---|---|
+| Bosh buxgalter (G. Abdullayeva) | Buxgalteriya hujjatlari, o'tkazmalar, buxgalteriya jurnali, shartnomalar, monitoring, foyda taqsimoti, investorlar | Sverka va to'lovlarni tasdiqlaydi yoki izoh bilan qaytaradi |
+| Yordamchi buxgalter 1 (M. Ergasheva) va 2 (J. Nazarov) — vakolati bir xil | Buxgalteriya hujjatlari, o'tkazmalar, shartnomalar, monitoring, foyda taqsimoti, investorlar | Oylik hisobotni sverka qiladi, to'lov topshirig'ini tayyorlaydi, tasdiqlangan to'lovni «o'tkazildi» deb belgilaydi |
+
+To'rt ko'z tamoyili: yordamchi tekshiradi, bosh buxgalter tasdiqlaydi. Buxgalterlar arizalar va qo'mita qarorlarini ko'rmaydi. Admin va Ichki audit buxgalteriyani faqat ko'radi.
 
 
 

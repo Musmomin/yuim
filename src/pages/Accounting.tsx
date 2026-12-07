@@ -35,25 +35,20 @@ const SCOPE: Partial<Record<Role, { title: string; can: string[]; cannot: string
     ],
     cannot: ["Hujjatni o'zi tekshirib, o'zi tasdiqlay olmaydi — tekshiruvni yordamchi buxgalter bajaradi (to'rt ko'z tamoyili)", "Arizalar va qo'mita qarorlari bilan ishlamaydi"],
   },
-  buxgalter_hisob: {
-    title: 'Buxgalter (hisob-kitoblar)',
-    can: [
-      "Tasdiqlangan hisobotlar bo'yicha investorga foyda ulushi to'lov topshirig'ini tayyorlaydi",
-      "Bosh buxgalter tasdiqlagan to'lovni «o'tkazildi» deb belgilaydi",
-      "Moliyalashtirish o'tkazmalari, shartnomalar, foyda taqsimoti va investorlarni ko'radi",
-    ],
-    cannot: ['Oylik hisobot sverkasi va monitoring — boshqa buxgalter vakolatida', "To'lovni o'zi tasdiqlay olmaydi"],
-  },
-  buxgalter_hisobot: {
-    title: 'Buxgalter (hisobotlar sverkasi)',
-    can: [
-      "Ijrochi sheriklarning oylik hisobotlarini bank ko'chirmasi va birlamchi hujjatlar bilan solishtiradi",
-      'Sverka mos bo\'lsa — bosh buxgalterga yuboradi, tafovut bo\'lsa — izoh bilan belgilaydi',
-      "Shartnomalar va monitoringni ko'radi",
-    ],
-    cannot: ["Investorlarga to'lovlar va investorlar reyestri — boshqa buxgalter vakolatida", "Hisobotni o'zi tasdiqlay olmaydi"],
-  },
 };
+
+// Ikkala yordamchi buxgalterning vakolati bir xil
+const ASSISTANT_SCOPE = {
+  title: 'Yordamchi buxgalter',
+  can: [
+    "Ijrochi sheriklarning oylik hisobotlarini bank ko'chirmasi bilan solishtiradi: mos bo'lsa — tasdiqqa yuboradi, tafovut bo'lsa — izoh bilan belgilaydi",
+    "Tasdiqlangan hisobotlar bo'yicha investorga foyda ulushi to'lov topshirig'ini tayyorlaydi va to'lovni «o'tkazildi» deb belgilaydi",
+    "O'tkazmalar, shartnomalar, monitoring, foyda taqsimoti va investorlarni ko'radi",
+  ],
+  cannot: ["Hujjatni o'zi tasdiqlay olmaydi — tasdiqlash bosh buxgalter vakolatida", "Buxgalteriya jurnali, arizalar va qo'mita qarorlarini ko'rmaydi"],
+};
+SCOPE.yordamchi_buxgalter_1 = ASSISTANT_SCOPE;
+SCOPE.yordamchi_buxgalter_2 = ASSISTANT_SCOPE;
 
 type Tab = 'vazifa' | 'hisobot' | 'tolov' | 'otkazma' | 'jurnal';
 

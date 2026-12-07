@@ -30,7 +30,9 @@ function load(): State {
     if (raw) {
       const s = JSON.parse(raw) as Partial<State>;
       const base = fresh();
-      return { ...base, ...s, read: s.read ?? [], acc: s.acc ?? base.acc };
+      // Saqlangan rol endi mavjud bo'lmasa (masalan, nomi o'zgargan) — kirish sahifasiga qaytamiz
+      const role = ROLES.some((r) => r.id === s.role) ? (s.role as Role) : null;
+      return { ...base, ...s, role, read: s.read ?? [], acc: s.acc ?? base.acc };
     }
   } catch {
     /* saqlash imkoni yo'q — test ma'lumoti bilan davom etamiz */

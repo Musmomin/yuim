@@ -1,7 +1,8 @@
 // Buxgalteriya: vakolatlar va hujjat oqimi.
 // Ikki xil buxgalteriya hujjati bor:
-//   • hisobot — ijrochi sherikning oylik hisoboti sverkasi (buxgalter_hisobot tekshiradi)
-//   • tolov   — investorga foyda ulushi to'lovi (buxgalter_hisob tayyorlaydi va o'tkazadi)
+//   • hisobot — ijrochi sherikning oylik hisoboti sverkasi
+//   • tolov   — investorga foyda ulushi to'lovi
+// Ikkala yordamchi buxgalterning vakolati bir xil: ikkalasi ham ikkala turdagi hujjatni tekshiradi va tayyorlaydi.
 // Ikkalasini ham bosh buxgalter tasdiqlaydi ("to'rt ko'z" tamoyili: tekshiruvchi va tasdiqlovchi — boshqa-boshqa odam).
 import type { Application, MonthlyReport, Role } from '../data/types';
 import type { Tone } from './labels';
@@ -27,7 +28,10 @@ export interface AccRow {
   rec: AccRecord;
 }
 
-export const ACCOUNTANTS: Role[] = ['bosh_buxgalter', 'buxgalter_hisob', 'buxgalter_hisobot'];
+/** Yordamchi buxgalterlar — vakolati bir xil */
+export const ASSISTANTS: Role[] = ['yordamchi_buxgalter_1', 'yordamchi_buxgalter_2'];
+export const isAssistant = (role: Role | null): boolean => !!role && ASSISTANTS.includes(role);
+export const ACCOUNTANTS: Role[] = ['bosh_buxgalter', ...ASSISTANTS];
 export const isAccountant = (role: Role | null): boolean => !!role && ACCOUNTANTS.includes(role);
 
 /** Buxgalteriya bo'limini kim ko'radi (admin va ichki audit — faqat ko'rish uchun) */
@@ -37,25 +41,20 @@ export const ACC_VIEWERS: Role[] = [...ACCOUNTANTS, 'admin', 'audit'];
 export function accTypesFor(role: Role | null): AccType[] {
   switch (role) {
     case 'bosh_buxgalter':
+    case 'yordamchi_buxgalter_1':
+    case 'yordamchi_buxgalter_2':
     case 'admin':
     case 'audit':
       return ['hisobot', 'tolov'];
-    case 'buxgalter_hisob':
-      return ['tolov'];
-    case 'buxgalter_hisobot':
-      return ['hisobot'];
     default:
       return [];
   }
 }
 
 /** Moliyalashtirish o'tkazmalari (investor hissasi) kimga ko'rinadi */
-export const seesTransfers = (role: Role | null) => role === 'bosh_buxgalter' || role === 'buxgalter_hisob' || role === 'admin' || role === 'audit';
+export const seesTransfers = (role: Role | null) => isAccountant(role) || role === 'admin' || role === 'audit';
 /** Buxgalteriya jurnali kimga ko'rinadi */
 export const seesAccJournal = (role: Role | null) => role === 'bosh_buxgalter' || role === 'admin' || role === 'audit';
-
-/** Hujjatning ijrochisi (tekshiruvchi) */
-export const EXECUTOR: Record<AccType, Role> = { hisobot: 'buxgalter_hisobot', tolov: 'buxgalter_hisob' };
 
 export const ACC_TYPE_LABEL: Record<AccType, string> = {
   hisobot: 'Oylik hisobot sverkasi',
@@ -107,7 +106,8 @@ export interface AccAction {
 /** Rol shu hujjat ustida qanday amal bajara oladi. Hech narsa qila olmasa — bo'sh ro'yxat. */
 export function accActions(role: Role | null, type: AccType, status: AccStatus): AccAction[] {
   if (!role) return [];
-  if (role === EXECUTOR[type]) {
+  // Yordamchi buxgalter (istalgan biri) tekshiradi va tayyorlaydi
+  if (isAssistant(role)) {
     if (status === 'yangi' || status === 'qaytarildi' || status === 'tafovut') {
       const send: AccAction = {
         to: 'tekshirildi',
